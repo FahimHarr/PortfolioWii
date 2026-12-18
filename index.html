@@ -28,7 +28,6 @@
   --edge:#c9ced2;
   --ink:#30353a;
   --soft:#8d949a;
-  --clock:#a2a8ad;
   --wii:#34b1e4;
   --wii-deep:#1586b8;
   --accent:#34b1e4; /* couleur du thème affiché (changée par le script) */
@@ -503,14 +502,6 @@ button.tile:hover .yt-av img,button.tile:focus-visible .yt-av img{transform:scal
    ========================================================= */
 .dock{position:fixed;left:0;right:0;bottom:0;height:170px;z-index:10;pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0)}
 .dock .curve{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 -4px 8px rgba(0,0,0,.05))}
-.clock{position:absolute;left:50%;top:22px;transform:translateX(-50%);text-align:center}
-.clock .time{display:flex;align-items:center;gap:8px;height:52px}
-.clock .date{margin-top:14px;font-weight:800;color:var(--clock);font-size:clamp(20px,3vw,34px);letter-spacing:.5px}
-.seg{width:28px;height:52px}
-.seg path{fill:var(--clock);opacity:.08;transition:opacity .2s}
-.seg path.on{opacity:1}
-.colon{display:flex;flex-direction:column;gap:14px}
-.colon i{width:6px;height:6px;background:var(--clock);border-radius:1px;animation:pulse 1s steps(1) infinite}
 
 .orb{
   pointer-events:auto;position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));
@@ -680,8 +671,6 @@ a.chip:hover{border-color:var(--wii);color:var(--wii-deep)}
   --bg:#e7e7e8;
   --stripe:#e1e1e2;
   --edge:#bdbdbf;
-  --clock:#a6a6a8;
-  --date:#7b7b7e;
 }
 @media (min-width:761px){
   html,body{overflow:hidden}
@@ -885,16 +874,6 @@ body.ch-open .pg{opacity:0;pointer-events:none}
 }
 .dock .curve{inset:0 0 auto 0;height:calc(16.05 * var(--d));filter:none}
 .dock-frame{background:linear-gradient(180deg,transparent calc(16.05 * var(--d) - 1px),#c8c9cf 0)}
-.clock{top:calc(.5 * var(--d))}
-.clock .time{height:calc(3.9 * var(--d));gap:calc(.7 * var(--d))}
-.seg{width:calc(2.4 * var(--d));height:calc(3.9 * var(--d))}
-.colon{gap:calc(1.1 * var(--d))}
-.colon i{width:calc(.45 * var(--d));height:calc(.45 * var(--d))}
-.clock .date{
-  position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;
-  top:calc(6.3 * var(--d));margin:0;
-  font-size:calc(4 * var(--d));line-height:1;color:var(--date);letter-spacing:0;
-}
 .orb{
   width:calc(8.9 * var(--d));
   top:calc(2.15 * var(--d));bottom:auto;
@@ -944,13 +923,12 @@ body.ch-open main .banner *{animation-play-state:paused}
   .theme{position:static;grid-column:1/-1;margin:2vw 0 0 1vw;font-size:6vw;gap:2vw;opacity:1;transform:none}
   .theme::before{width:3vw;box-shadow:0 0 0 1vw color-mix(in srgb,var(--c) 22%,transparent)}
   .dots{display:none}
-  .page .tile.empty,.page-ghost,.pg,.pg[hidden]{display:none}
+  .page-ghost,.pg,.pg[hidden]{display:none}
   .tile{aspect-ratio:1.7/1;border-radius:3vw}
   .tile .banner .name{font-size:4.4vw}
   .dock{--d:2.3vw}
   .dock::before,.dock::after{display:none}
   .dock-frame{width:100%}
-  .sd,.snd{display:none}
   .ch-info{grid-template-columns:1fr}
   .ch-wrap{width:92vw;padding-bottom:40vw}
   .ch-bar{height:30vw}
@@ -1241,7 +1219,6 @@ button.tile::before{display:none}
   color-scheme:dark;
   --bg:#17181b;--stripe:#1c1d21;
   --edge:#34373d;--ink:#eceef1;--soft:#9aa0a8;
-  --clock:#7d828a;--date:#a5a9b0;
   --shadow:rgba(0,0,0,.45);
 }
 body{background-color:var(--bg)}
@@ -1394,8 +1371,6 @@ body{background-color:var(--bg)}
 @media (max-width:760px){
   .sd.ai-btn{display:block;left:25.5%;top:calc(5.8 * var(--d))!important;width:calc(3.2 * var(--d))}
   .sd.ai-btn::after{content:"";position:absolute;inset:-10px -4px} /* zone tactile plus large que l'icône */
-  .clock .date{font-size:4.7vw;margin:0}
-  .clock .time{display:none} /* elle passait par-dessus les vidéos qui défilent dans le creux de la barre */
   .ch-btns{justify-content:center;gap:3vw;padding:0 4vw}
   .ch-btns .pill{flex:1 1 0;min-width:0;padding:0 2vw;font-size:4.4vw}
   #channel{overflow-x:hidden}
@@ -1446,6 +1421,47 @@ body{background-color:var(--bg)}
   button.tile:hover:active{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.98)}
 }
 
+
+/* =========================================================
+   15. Accueil : présentation, cadres agrandis, bouton « Me contacter »
+   ========================================================= */
+.intro h1{font-weight:900;line-height:1;color:#fff}
+.intro p{font-weight:800;line-height:1.2;color:#b4b9c0}
+.tile.empty .idea{opacity:1;transform:translate(-50%,0)}
+.contact-btn{
+  pointer-events:auto;position:absolute;left:50%;top:calc(7.4 * var(--d));transform:translateX(-50%);
+  width:calc(25 * var(--d));height:calc(5.6 * var(--d));border-radius:99px;
+  font-weight:900;font-size:calc(2.2 * var(--d));white-space:nowrap;color:#06222f;
+  background:linear-gradient(180deg,#8fdcf7,var(--wii));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 calc(.3 * var(--d)) calc(1 * var(--d)) rgba(0,0,0,.45);
+  transition:transform .3s var(--spring),filter .2s ease;
+}
+.contact-btn:hover{transform:translateX(-50%) scale(1.05);filter:brightness(1.08)}
+.contact-btn:active{transform:translateX(-50%) scale(.97)}
+.contact-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.orb.mail .star{fill:#6b7078;stroke:none}
+.orb.mail.unread .star{fill:#8fd3f0}
+@media (min-width:761px){
+  .intro{position:absolute;left:calc(8.47 * var(--u));top:calc(var(--pad-y) + .7 * var(--u))}
+  .intro h1{font-size:calc(2.3 * var(--u))}
+  .intro p{margin-top:calc(.3 * var(--u));font-size:max(11px,calc(1.45 * var(--u)))}
+  .dots{left:auto;right:calc(8.17 * var(--u))}
+  /* chaque page garde la même taille (le glissement en dépend), les cadres sont centrés dedans */
+  .grid.page{width:calc(83.56 * var(--u));height:calc(33.9 * var(--u));justify-content:center;align-content:center}
+  .page[data-cols="2"]{grid-template-columns:repeat(2,calc(28.8 * var(--u)))}
+  .page[data-cols="2"] .tile{height:calc(16.2 * var(--u))}
+  .page[data-cols="3"]{grid-template-columns:repeat(3,calc(27.3 * var(--u)))}
+  .page[data-cols="3"] .tile{height:calc(15.36 * var(--u))}
+}
+@media (max-width:760px){
+  .intro{padding:2vw 1vw 3vw}
+  .intro h1{font-size:8vw}
+  .intro p{margin-top:1.5vw;font-size:4vw}
+  .contact-btn{width:29vw;height:44px;font-size:3.7vw}
+  .snd{right:25.5%;top:calc(6 * var(--d));width:calc(3.2 * var(--d))}
+  .snd::after{content:"";position:absolute;inset:-10px -4px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -1463,6 +1479,7 @@ body{background-color:var(--bg)}
 <div id="bokeh" aria-hidden="true"></div>
 <div id="impact" aria-hidden="true"></div>
 <main id="menu" aria-label="Chaînes">
+  <header class="intro"><h1>Fahim</h1><p>Monteur vidéo &amp; motion designer pour YouTube</p></header>
   <div class="dots" id="dots" role="tablist" aria-label="Thèmes"></div>
   <div class="pages-view"><div class="pages" id="grid"></div></div>
 </main>
@@ -1484,18 +1501,15 @@ body{background-color:var(--bg)}
     <svg viewBox="0 0 48 44" aria-hidden="true"><path d="M8 3h32a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H22l-10 8v-8H8a6 6 0 0 1-6-6V9a6 6 0 0 1 6-6z" fill="#14303d" stroke="#34b1e4" stroke-width="3" stroke-linejoin="round"/><circle cx="15" cy="18" r="3" fill="#34b1e4"/><circle cx="24" cy="18" r="3" fill="#34b1e4"/><circle cx="33" cy="18" r="3" fill="#34b1e4"/></svg>
   </button>
 
-  <div class="clock" aria-hidden="true">
-    <div class="time" id="time"></div>
-    <div class="date" id="date"></div>
-  </div>
+  <button class="contact-btn" id="contact-btn" aria-label="Me contacter sur Discord">Me contacter</button>
 
-  <button class="snd" id="snd" aria-label="Couper les sons" aria-pressed="true">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="snd-wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <button class="snd" id="snd" aria-label="Activer les sons" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="snd-wave" style="opacity:.15" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
 
-  <button class="orb mail unread" id="orb-mail" data-open="contact" aria-label="Me contacter, 1 nouveau message">
+  <button class="orb mail unread" id="orb-mail" data-open="contact" aria-label="Lire les avis clients" title="Avis clients">
     <i class="orb-glow"></i><i class="orb-ring"></i><i class="orb-ring r2"></i>
-    <svg viewBox="0 0 48 34" aria-hidden="true"><rect x="2" y="2" width="44" height="30" rx="5" fill="#b4bac0"/><path d="M5 6l19 14L43 6" fill="none" stroke="#f6f7f8" stroke-width="3.2" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 48 46" aria-hidden="true"><path class="star" d="M24 3l6.3 13.2 14.5 1.9-10.6 10 2.7 14.4L24 35.5 11.1 42.5l2.7-14.4-10.6-10 14.5-1.9z"/></svg>
     <span class="mail-badge">1</span>
   </button>
 </div>
@@ -1873,7 +1887,10 @@ for(let p=0;p<nPages;p++){
     pg.appendChild(h);
     pg.setAttribute("aria-label",th.titre); pg.setAttribute("role","group");
   }
-  for(let s=0;s<PER;s++){
+  // les vidéos, puis une seule case « Ta vidéo ici ? » ; moins il y a de cases, plus elles sont grandes
+  const cases=Math.min(PER,P.keys.length+1);
+  pg.dataset.cols=cases<=4?2:cases<=6?3:4;
+  for(let s=0;s<cases;s++){
     const id=P.keys[s];
     if(!id){
       const d=document.createElement("a"); d.className="tile empty"; d.href="#"; d.setAttribute("aria-label","Ta vidéo ici ? Écris-moi sur Discord"); d.innerHTML='<span class="idea">Ta vidéo ici ?</span>';
@@ -2077,7 +2094,7 @@ function sync(root){
 sync(grid);
 
 /* ---------- Sons (Web Audio, très discrets) ---------- */
-let ctx=null, soundOn=true;
+let ctx=null, soundOn=false; // sans son à chaque visite : le visiteur l'active avec le haut-parleur
 function blip(freq=1320,dur=.05,vol=.05,type="sine"){
   if(!soundOn) return;
   try{
@@ -2242,6 +2259,8 @@ const sndBtn=document.getElementById("snd");
 sndBtn.onclick=()=>{
   soundOn=!soundOn;
   if(soundOn){
+    startPlayed=true; // pas de jingle d'allumage en retard au clic suivant
+    if(!current) musicPausedForVideo=false;
     bgm.muted=false;
     if(!musicOn){ unlockMusic(); revealMusic(); }
     else if(!musicPausedForVideo){ bgm.play().catch(()=>{}); fadeTo(VOL); }
@@ -3046,6 +3065,7 @@ function ask(q){ bubble("me",q); answer(q); }
 function goTheme(t){ closeChat(); if(current) closeChannel(); showPage(PAGES.findIndex(P=>P.theme===t)); }
 function openFromChat(id){ closeChat(); if(!current) openChannel(id); }
 // case vide : l'ampoule propose de mettre la vidéo du visiteur ici
+document.getElementById("contact-btn").onclick=()=>{ openSnd(); askQuote(); };
 document.addEventListener("click",e=>{ if(e.target.closest(".tile.empty")){ e.preventDefault(); openSnd(); askQuote(); } });
 function askQuote(){
   copyText(`Salut Fahim ! 👋
@@ -3127,20 +3147,6 @@ document.getElementById("pf-avatar").onerror=document.getElementById("orb-pfp").
 orbHome.addEventListener("click",e=>{ e.stopPropagation(); toggleProfile(); });
 document.getElementById("pf-about").onclick=()=>{ toggleProfile(false); openChannel("about",orbHome); };
 document.addEventListener("pointerdown",e=>{ if(profileOpen && !profile.contains(e.target) && !orbHome.contains(e.target)) toggleProfile(false); });
-
-/* ---------- Horloge 7 segments ---------- */
-const SEG={0:"abcdef",1:"bc",2:"abged",3:"abgcd",4:"fgbc",5:"afgcd",6:"afgedc",7:"abc",8:"abcdefg",9:"abcdfg"," ":""};
-const P={a:"M5 2h18l-3 4H8z",b:"M24 4v20l-4-3V7z",c:"M24 28v20l-4-3V31z",d:"M5 50h18l-3-4H8z",e:"M4 28v20l4-3V31z",f:"M4 4v20l4-3V7z",g:"M6 26l3-2.5h10L22 26l-3 2.5H9z"};
-function digit(ch){
-  return `<svg class="seg" viewBox="0 0 28 52">${Object.entries(P).map(([k,d])=>`<path d="${d}" class="${SEG[ch].includes(k)?"on":""}"/>`).join("")}</svg>`;
-}
-function tick(){
-  const d=new Date(), h=String(d.getHours()).padStart(2," "), m=String(d.getMinutes()).padStart(2,"0");
-  document.getElementById("time").innerHTML = digit(h[0])+digit(h[1])+`<div class="colon"><i></i><i></i></div>`+digit(m[0])+digit(m[1]);
-  const j=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
-  document.getElementById("date").textContent = `${j[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`;
-}
-tick(); setInterval(tick,10000);
 
 /* ---------- Main Wii animée ----------
    La position suit la souris sans retard (transform, mise à jour à chaque mouvement) ;
