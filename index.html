@@ -21,6 +21,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script>
+/* Thème de Noël : du 1er décembre au 6 janvier, s'allume et s'éteint tout seul */
+{ const d=new Date(), m=d.getMonth(); if(m===11||(m===0&&d.getDate()<=6)) document.documentElement.classList.add("noel"); }
+</script>
 <style>
 :root{
   --bg:#eceff1;
@@ -1462,8 +1466,46 @@ body{background-color:var(--bg)}
   .snd::after{content:"";position:absolute;inset:-10px -4px}
 }
 
+/* =========================================================
+   16. Noël (classe .noel posée en haut de page selon la date)
+   ========================================================= */
+.noel{--cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cpath d='M4 13C2 6 12 4 24 5 40 1 58 2 74 4 98 0 122 3 146 2 172 0 196 4 220 2 244 1 262 3 276 5 290 4 298 7 296 13 295 18 286 18 280 15 272 12 268 22 258 22 248 22 248 13 236 13 220 13 216 17 204 17 190 17 188 12 174 13 162 14 162 25 150 25 139 25 140 14 126 13 112 12 108 18 96 18 84 18 82 12 70 13 58 14 58 21 47 21 37 21 36 13 26 14 16 15 6 19 4 13Z' fill='%23c3d6e4'/%3E%3Cpath d='M4 11C2 5 12 3 24 4 40 0 58 1 74 3 98 0 122 2 146 1 172 0 196 3 220 1 244 0 262 2 276 4 290 3 298 6 296 11 294 15 286 15 280 12 272 9 268 18 258 18 248 18 248 10 236 10 220 10 216 14 204 14 190 14 188 9 174 10 162 11 162 21 150 21 139 21 140 11 126 10 112 9 108 15 96 15 84 15 82 9 70 10 58 11 58 17 47 17 37 17 36 10 26 11 16 12 6 16 4 11Z' fill='%23f7fbfe'/%3E%3C/svg%3E")}
+/* neige posée sur les cadres : elle dépasse en haut, donc c'est le contenu qui est arrondi et plus le cadre qui coupe */
+.noel .tile{overflow:visible}
+.noel .tile>.banner{border-radius:calc(1.15 * var(--u) - 2px)}
+.noel .tile::after{border-radius:inherit}
+.noel .tile>.tile-info{clip-path:inset(-100% 0 0 0 round 0 0 calc(1.15 * var(--u)) calc(1.15 * var(--u)))}
+.noel button.tile::before,.noel .tile.empty::after{
+  content:"";display:block;position:absolute;z-index:6;pointer-events:none;opacity:1;border-radius:0;
+  inset:calc(-.7 * var(--u)) 0 auto;height:calc(1.9 * var(--u));background:var(--cap) center/100% 100% no-repeat;
+}
+.noel .tile:nth-child(even)::before{transform:scaleX(-1)}
+.noel .tile.empty:nth-child(even)::before{transform:none}
+.noel .contact-btn::before{
+  content:"";position:absolute;pointer-events:none;left:9%;right:9%;top:calc(-.6 * var(--d));height:calc(1.7 * var(--d));
+  background:var(--cap) center/100% 100% no-repeat;
+}
+/* flocons derrière les cadres */
+#neige{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#neige i{position:absolute;top:-2vh;left:var(--x);width:var(--s);aspect-ratio:1;border-radius:50%;background:#e8f2f9;opacity:var(--o);animation:neige var(--t) linear var(--dl) infinite;will-change:transform}
+@keyframes neige{25%{transform:translate(var(--dx),26vh)}50%{transform:translate(0,52vh)}75%{transform:translate(calc(var(--dx) * -1),78vh)}100%{transform:translate(0,104vh)}}
+body.ch-open #neige{display:none}
+/* guirlande accrochée sous la barre */
+.bulb{position:absolute;width:calc(.72 * var(--d));height:calc(1.15 * var(--d));margin:calc(.1 * var(--d)) 0 0 calc(-.36 * var(--d));border-radius:45% 45% 50% 50%/30% 30% 70% 70%;
+  background:radial-gradient(circle at 35% 40%,rgba(255,255,255,.85) 0 12%,transparent 30%),linear-gradient(#59606a 0 22%,var(--b) 22%);
+  animation:bulb 2.4s ease-in-out var(--dl) infinite alternate}
+@keyframes bulb{0%,35%{opacity:.4}65%,100%{opacity:1}}
+/* bonnet sur la photo du dock */
+.bonnet{position:absolute;z-index:3;left:-13%;top:-39%;width:78%;transform:rotate(-14deg);pointer-events:none}
+@media (max-width:760px){
+  .noel .tile>.banner{border-radius:calc(3vw - 3px)}
+  .noel .tile>.tile-info{clip-path:inset(-100% 0 0 0 round 0 0 3vw 3vw)}
+  .noel button.tile::before,.noel .tile.empty::after{inset:-1.6vw 0 auto;height:4vw}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  #neige{display:none} /* sans animation, les flocons resteraient collés en haut */
 }
 </style>
 </head>
@@ -3183,6 +3225,37 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
   // la souris quitte la fenêtre ou passe sur la vidéo YouTube : on cache la main
   document.addEventListener("pointerout",e=>{ if(!e.relatedTarget||e.relatedTarget.tagName==="IFRAME") hand.classList.remove("on"); });
   addEventListener("blur",()=>hand.classList.remove("on","down"));
+}
+
+/* ---------- Noël : flocons, neige et guirlande sur la barre, bonnet ---------- */
+if(document.documentElement.classList.contains("noel")){
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const neige=document.createElement("div"); neige.id="neige"; neige.setAttribute("aria-hidden","true");
+  neige.innerHTML=Array.from({length:desktop.matches?46:24},()=>{
+    const s=rnd(2,6), t=rnd(26,34)-s*2.6; // les gros flocons, plus proches, tombent plus vite
+    return `<i style="--x:${rnd(0,100)}%;--s:${s}px;--o:${rnd(.35,.8)};--t:${t}s;--dl:-${rnd(0,t)}s;--dx:${rnd(8,28)}px"></i>`;
+  }).join("");
+  document.body.prepend(neige);
+
+  const curve=document.querySelector(".dock .curve"), line=curve.querySelector("path:last-of-type");
+  const pts=[], L=line.getTotalLength();
+  for(let i=0;i<=120;i++) pts.push(line.getPointAtLength(L*i/120));
+  // congère : épaisseur irrégulière au-dessus du trait, petites coulures dessous
+  const haut=pts.map((p,i)=>`${p.x} ${p.y-7-3*Math.sin(i*.55)-2*Math.sin(i*1.3)}`);
+  const bas=pts.map((p,i)=>`${p.x} ${p.y+2+3*Math.max(0,Math.sin(i*.9))}`).reverse();
+  line.insertAdjacentHTML("afterend",`<path d="M${haut.join("L")}L${bas.join("L")}Z" fill="#f2f8fc"/>`);
+  curve.style.overflow="visible";
+  const cols=["#e5484d","#f2b632","#3fae5a","#34b1e4"];
+  curve.insertAdjacentHTML("afterend",Array.from({length:25},(_,i)=>{
+    const p=line.getPointAtLength(L*(i+.5)/25);
+    return `<i class="bulb" aria-hidden="true" style="left:${p.x/10}%;top:calc(${p.y/10} * var(--d));--b:${cols[i%4]};--dl:-${i%2*2.4}s"></i>`;
+  }).join(""));
+
+  document.getElementById("orb-home").insertAdjacentHTML("beforeend",`<svg class="bonnet" viewBox="0 0 100 74" aria-hidden="true">
+    <path d="M16 56C20 28 40 8 62 9 80 10 92 24 93 44 86 36 80 33 74 34 80 42 83 50 84 58Z" fill="#d5333b"/>
+    <path d="M62 9C80 10 92 24 93 44 86 36 80 33 74 34 74 24 70 15 62 9Z" fill="#a8232b"/>
+    <rect x="8" y="51" width="82" height="19" rx="9.5" fill="#f7fbfe"/><path d="M14 64q35 6 70 0" stroke="#c3d6e4" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="92" cy="47" r="8" fill="#f7fbfe"/></svg>`);
 }
 </script>
 </body>
